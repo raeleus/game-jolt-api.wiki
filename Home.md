@@ -60,7 +60,22 @@ gj.downloadScores(gameID, key, new ScoreListener() {
 
 ## Full API
 
+If you only use the above methods, you are missing out on the powerful features of the Game Jolt API.
+
 ### Available namespaces
+
+Each namespace in the Game Jolt API gives you access to different categories of features. These are explained in more detail in the API documentation:
+
+* [Data-store](https://gamejolt.com/game-api/doc/data-store) - Manipulate items in a cloud-based data storage.
+* [Time](https://gamejolt.com/game-api/doc/time) - Get the server's time.
+* [Scores](https://gamejolt.com/game-api/doc/scores) - Manipulate scores on score tables.
+* [Sessions](https://gamejolt.com/game-api/doc/sessions) - Set up sessions for your game.
+* [Trophies](https://gamejolt.com/game-api/doc/trophies) - Manage trophies for your game.
+* [Users](https://gamejolt.com/game-api/doc/users) - Access user-based features.
+* [Friends](https://gamejolt.com/game-api/doc/friends) - List a user's friends.
+* [Batch](https://gamejolt.com/game-api/doc/batch) - Merge multiple API calls into one request.
+
+The documentation is also available in the JavaDoc of the corresponding Java class. For example, the trophies feature is explained in `GameJoltTrophies`. To access "Add Achieved" you would create a `GameJoltTrophies.TrophiesFetchRequest" instance.
 
 ### Constructing a request
 
