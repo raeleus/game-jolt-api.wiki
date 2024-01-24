@@ -6,7 +6,7 @@ Please see the [README](https://github.com/raeleus/game-jolt-api#how-to-include-
 
 ## Simple use
 
-For those who do not want to deal with the minutia of the API, there are a couple utility methods that make dealing with Game Jolt trivial. If you want the full power of the API, however, skip to the Full API section below.
+For those who do not want to deal with the minutia of the API, there are a couple utility methods that make dealing with Game Jolt trivial. If you want the full power of the API, however, skip to the [Full API](https://github.com/raeleus/game-jolt-api/wiki#full-api) section below.
 
 ### Submitting a score
 
@@ -21,7 +21,28 @@ Most people just want to use Game Jolt to record high scores. This is a lot easi
 * Record the Game ID and the Private Key.  
 ![image](https://github.com/raeleus/game-jolt-api/assets/12948924/85187be6-eee7-4ae7-8b0a-256785d1c9c8)
 
-Note that the key should be kept private and never be posted publicly. This includes typing the key in plain text and uplo
+Note that the key should be kept private and never be posted publicly. This includes typing the key in plain text and uploading it to an open source repo. Consider [GitHub secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions) as a solution for this.
+
+In your project, you should create an instance of the GameJoltAPI class. This will be used whenever your game is ready to submit a score (ie. the game over screen).
+
+```java
+public void create() {
+    public static gj = new GameJoltApi();
+    ...
+```
+
+The player has played through the game. They did really well, but they caught some shrapnel after the second boss. It's time to submit the score:
+
+```java
+String gameID = "869827";
+String key = "78ac632c55945de5cb5f30b735246a8c";
+String guest = "Some Player's Name";
+long score = 2000L;
+
+gj.addGuestScore(gameID, key, guest, score);
+```
+
+That's as easy as it gets, but you're missing out on 
 
 ### Downloading scores
 
