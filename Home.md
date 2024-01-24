@@ -92,6 +92,16 @@ Every game requires a gameID. This is a unique identifier for your specific game
 
 ### Applying a listener
 
+When you add a score, you should not expect any meaningful data to be returned from the server. You are just submitting a score. Nevertheless, you should still check for failures and ensure that the submission was successful. You can do this by creating a listener.
+
+```java
+//success == false means there was some issue with adding the score
+// failures
+//disconnects
+```
+
+
+
 ### Sending the request
 
 ### Sending a batch request
