@@ -42,9 +42,21 @@ long score = 2000L;
 gj.addGuestScore(gameID, key, guest, score);
 ```
 
-That's as easy as it gets, but you're missing out on 
-
 ### Downloading scores
+
+One easy way to display your high scores is to link the score page of your game on Game Jolt like [this example](https://gamejolt.com/games/libgdx-gj-api-test/869827/scores/880834/best). This breaks immersion, so it's best to integrate your scores directly in the game. You can download the high scores by using the downloadScores() method.
+
+```java
+gj.downloadScores(gameID, key, new ScoreListener() {
+    @Override
+    public void downloaded(Array<GameJoltScore> scores) {
+        for (GameJoltScore gameJoltScore : scores) {
+            //do something with gameJoltScore.score
+            //like display it in a Table or with a BitmapFont
+        }
+    }
+});
+```
 
 ## Full API
 
