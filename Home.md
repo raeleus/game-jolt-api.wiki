@@ -75,9 +75,20 @@ Each namespace in the Game Jolt API gives you access to different categories of 
 * [Friends](https://gamejolt.com/game-api/doc/friends) - List a user's friends.
 * [Batch](https://gamejolt.com/game-api/doc/batch) - Merge multiple API calls into one request.
 
-The documentation is also available in the JavaDoc of the corresponding Java class. For example, the trophies feature is explained in `GameJoltTrophies`. To access "Add Achieved" you would create a `GameJoltTrophies.TrophiesFetchRequest" instance.
+The documentation is also available in the Javadoc of the corresponding Java class. For example, the trophies feature is explained in `GameJoltTrophies`. To access "Add Achieved" you would create a `GameJoltTrophies.TrophiesAddAchievedRequest` instance.
 
 ### Constructing a request
+
+Requests are created using a builder pattern. This is a lot better than having super long constructors with parameters that you may never even use. It's important to provide the required parameters though. These are denoted in the Javadocs as well as the official documentation. For example, submitting a high-score:
+
+```java
+var request = GameJoltScores.ScoresAddRequest.builder()
+        .gameID(gameID)
+        .score("2,000 points")
+        .sort(2000L);
+```
+
+Every game requires a gameID. This is a unique identifier for your specific game. Score and sort can be a little confusing. Score is a String that represents the public facing score that other players will see. So feel free to jazz it up with commas, dollar signs, phrases, or whatever is relevant to your game. Sort is a number that represents your score and will be used for sorting. This is provided as a long because int has a very limited range and you cannot supply a floating point value.
 
 ### Applying a listener
 
