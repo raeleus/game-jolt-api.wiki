@@ -10,4 +10,14 @@
 
 ## Full API
 
+### Available namespaces
+
+### Constructing a request
+
+### Applying a listener
+
+### Sending the request
+
+### Sending a batch request
+
 ## Utility methods
