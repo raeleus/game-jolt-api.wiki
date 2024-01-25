@@ -173,9 +173,29 @@ gj.sendRequest(request, key, new UsersFetchListener() {
 
 ## Automatic login
 
+To take advantage of user specific data stores, sessions, trophies, and friends, you need to have the user's username and token. The user's token is not their password. Never ask your players to provide their password. The token is a special phrase used solely for the Game Jolt API.
+
+![image](https://github.com/raeleus/game-jolt-api/assets/12948924/6f277e59-6c37-454b-abfe-8848f45e8ea7)
+
+![image](https://github.com/raeleus/game-jolt-api/assets/12948924/93631290-974e-4d5b-abe4-5694e330e8da)
+
+A token is preferred because the player can easily change it if it gets leaked. It also won't allow a hacker to access their account or do anything nefarious. Prompting the user to login is rather clumsy though. You can provide it as an option, but don't expect anyone to know where to find their token or what it even means. Instead, you should take advantage of automatic login.
+
 ### Desktop
 
+If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values and use them in the API.
+
+```java
+
+```
+
 ### HTML
+
+Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code).
+
+```java
+
+```
 
 ## Important Notes
 
