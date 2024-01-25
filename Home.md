@@ -140,20 +140,45 @@ This will send an HTTP Get Request asynchronously so your game will still be run
 
 ### Sending a batch request
 
-Sending a single request is perfectly fine for most use of the API. If you get into more advanced use, such as creating an [asynchronous multiplayer game](https://raeleus.itch.io/justice-buddies-the-dangerous-room), you'll need to send your requests in batch for maximum efficiency. This allows you to send multiple requests (up to 50 at a time) which eliminates the overhead of waiting for a response between each call.
+Sending a single request is perfectly fine for most use of the API. If you get into more advanced use, such as creating an [asynchronous multiplayer game](https://raeleus.itch.io/justice-buddies-the-dangerous-room), you'll need to send your requests in a batch for maximum efficiency. This allows you to send multiple requests (up to 50 at a time) which eliminates the overhead of waiting for a response between each call.
 
 ```java
 gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, etc);
 ```
 
-`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for every type of request. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
+`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for every type of request that you have added. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
 
 ## Utility methods
+
+### Getting the user's avatar image
+
+Each logged in user in Game Jolt can upload an avatar image. You can actually use this image in your game. This is great for showing who your top scorers are.
+
+```java
+var request = UsersFetchRequest.builder()
+    .gameID(gameID)
+    .username("Raeleus")
+    .build();
+
+gj.sendRequest(request, key, new UsersFetchListener() {
+    @Override
+    public void usersFetch(UsersFetchData data) {
+        gj.downloadImageUrlAsTexture(data.users.get(0).avatarURL, texture -> {
+            //Use texture in your Scene2D stage
+            //or incorporate it in your game in some way.
+        });
+    }
+});
+```
 
 ## Automatic login
 
 ### Desktop
 
 ### HTML
+
+## Important Notes
+
+* usersfetch returns a list of users
 
 ## Full Example
