@@ -131,6 +131,8 @@ var listener = new GameJoltUsers.UsersFetchListener() {
 The request and listener won't do anything on its own, however. You need to send the request:
 
 ```
+var gj = new GameJoltApi();
+...
 gj.sendRequest(request, key, listener);
 ```
 
@@ -138,6 +140,18 @@ This will send an HTTP Get Request asynchronously so your game will still be run
 
 ### Sending a batch request
 
+Sending a single request is perfectly fine for most use of the API. If you get into more advanced use, such as creating an [asynchronous multiplayer game](https://raeleus.itch.io/justice-buddies-the-dangerous-room), you'll need to send your requests in batch for maximum efficiency. This allows you to send multiple requests (up to 50 at a time) which eliminates the overhead of waiting for a response between each call.
 
+```java
+gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, etc);
+```
+
+`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for every type of request. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
 
 ## Utility methods
+
+## Automatic login
+
+### Desktop
+
+### HTML
