@@ -95,15 +95,49 @@ Every game requires a gameID. This is a unique identifier for your specific game
 When you add a score, you should not expect any meaningful data to be returned from the server. You are just submitting a score. Nevertheless, you should still check for failures and ensure that the submission was successful. You can do this by creating a listener.
 
 ```java
-//success == false means there was some issue with adding the score
-// failures
-//disconnects
+var listener = new GameJoltScores.ScoresAddListener() {
+    @Override
+    public void scoresAdd(ScoresAddData data) {
+        if (!data.success) System.out.println("success == false means that there was an issue adding the score");
+    }
+    
+    @Override
+    public void failed(Throwable t) {
+        System.out.println("The HTTP request may fail if there was a timeout or some other related issue.");
+    }
+    
+    @Override
+    public void cancelled() {
+        System.out.println("The connection was cancelled or the response has an unexpected number of results.");
+    }
+};
 ```
 
+Notice that the listener matches the request. ScoresAddListener for ScoresAddRequest. The data value returned by the listener is important for requests that you expect to get data for. For example, a UsersFetchData will contain all the info about a provided user:
 
+```java
+var listener = new GameJoltUsers.UsersFetchListener() {
+    @Override
+    public void usersFetch(UsersFetchData data) {
+        var user = data.users.first();
+        System.out.println("Username: " + user.getUsername());
+        System.out.println("Avatar URL: " + user.avatarURL);
+    }
+};
+```
 
 ### Sending the request
 
+The request and listener won't do anything on its own, however. You need to send the request:
+
+```
+gj.sendRequest(request, key, listener);
+```
+
+This will send an HTTP Get Request asynchronously so your game will still be running while you wait for a response. It's a good practice to show a loading graphic while this occurs so the user won't prematurely exit the game before it's finished. When it's complete, the listener methods will be called.
+
 ### Sending a batch request
+
+
 
 ## Utility methods
