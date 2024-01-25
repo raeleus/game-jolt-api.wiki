@@ -121,7 +121,7 @@ var listener = new GameJoltUsers.UsersFetchListener() {
     public void usersFetch(UsersFetchData data) {
         var user = data.users.first();
         System.out.println("Username: " + user.getUsername());
-        System.out.println("Avatar URL: " + user.avatarURL);
+        System.out.println("Avatar URL: " + user.getAvatarURL());
     }
 };
 ```
