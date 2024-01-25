@@ -199,6 +199,10 @@ Similarly, HTML5 games are passed through the URL parameters. You may only acces
 
 ## Important Notes
 
-* usersfetch returns a list of users
+These are some important notes about how the Game Jolt API works and how it deviates slightly from the official spec:
+
+* When you use `GameJoltUsers.UsersFetchRequest` you will be returned an Array of users, even if you submitted only one username. This is normal. The returned array should contain only one value in that case.
+* Although the spec indicates "integer" for scores and similar values, this library uses Long to ensure that large score numbers do not overflow. Integer is rather limited when your game is scored by something like currency. Jeff Bezos would not be able to enjoy your game otherwise at a net worth of 178.2 billion.
+* There are no primitive values in requests, often substituted for their object wrapper counterparts like Long instead of long. This is because a great deal of these values are optional and the lib needs to distinguish if it's null before adding the parameter to the HTTP Request.
 
 ## Full Example
