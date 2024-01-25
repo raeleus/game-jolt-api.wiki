@@ -155,3 +155,5 @@ gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, et
 ### Desktop
 
 ### HTML
+
+## Full Example
