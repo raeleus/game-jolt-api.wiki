@@ -208,5 +208,5 @@ These are some important notes about how the Game Jolt API works and how it devi
 
 ## Full Example
 
-A full example of an HTML 5 game made with libGDX is available to demonstrate every feature of the API. Its source code can be found in the test folder of this project:
+A full example of an [HTML 5 game](https://gamejolt.com/games/libgdx-gj-api-test/869827) made with libGDX is available to demonstrate every feature of the API. Its source code can be found in the [test folder](https://github.com/raeleus/game-jolt-api/blob/main/src/test/java/com/github/raeleus/gamejoltapi/Core.java) of this project.
 
