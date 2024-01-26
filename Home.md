@@ -183,7 +183,7 @@ A token is preferred because the player can easily change it if it gets leaked. 
 
 ### Desktop
 
-If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values using the provided utility method and then submit those through a request.
+If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values using the provided utility method and then submit those through a request. This example will award an achievement to the user without any prompts.
 
 ```java
 String gameID = "869827";
@@ -208,7 +208,7 @@ gj.sendRequest(request, key, new GameJoltTrophies.TrophiesAddAchievedListener() 
 
 ### HTML
 
-Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code).
+Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code). This will work from the Game Jolt app as well as the website.
 
 ```java
 
