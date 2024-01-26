@@ -207,3 +207,6 @@ These are some important notes about how the Game Jolt API works and how it devi
 * You may have trouble accessing the Avatar image.
 
 ## Full Example
+
+A full example of an HTML 5 game made with libGDX is available to demonstrate every feature of the API. Its source code can be found in the test folder of this project:
+
