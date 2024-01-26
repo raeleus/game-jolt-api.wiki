@@ -183,10 +183,27 @@ A token is preferred because the player can easily change it if it gets leaked. 
 
 ### Desktop
 
-If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values and use them in the API.
+If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values using the provided utility method and then submit those through a request.
 
 ```java
+String gameID = "869827";
+String key = "78ac632c55945de5cb5f30b735246a8c";
 
+var pair = gj.autoRetrieveUsernameAndToken();
+
+var request = GameJoltScores.ScoresAddRequest.builder()
+        .gameID(gameID)
+        .score("2,000 points")
+        .sort(2000L)
+        .username(pair.username)
+        .token(pair.token);
+
+var listener = new GameJoltScores.ScoresAddListener() {
+    @Override
+    public void scoresAdd(ScoresAddData data) {
+        if (data.success) System.out.println("You saved a score without asking the user to log in!");
+    }
+};
 ```
 
 ### HTML
