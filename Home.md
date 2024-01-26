@@ -97,8 +97,8 @@ When you add a score, you should not expect any meaningful data to be returned f
 ```java
 var listener = new GameJoltScores.ScoresAddListener() {
     @Override
-    public void scoresAdd(ScoresAddData data) {
-        if (!data.success) System.out.println("success == false means that there was an issue adding the score");
+    public void scoresAdd(ScoresAddValue value) {
+        if (!value.success) System.out.println("success == false means that there was an issue adding the score");
     }
     
     @Override
@@ -113,13 +113,13 @@ var listener = new GameJoltScores.ScoresAddListener() {
 };
 ```
 
-Notice that the listener matches the request. ScoresAddListener for ScoresAddRequest. The data value returned by the listener is important for requests that you expect to get data for. For example, a UsersFetchData will contain all the info about a provided user:
+Notice that the listener matches the request. ScoresAddListener for ScoresAddRequest. The data value returned by the listener is important for requests that you expect to get data for. For example, a UsersFetchValue will contain all the info about a provided user:
 
 ```java
 var listener = new GameJoltUsers.UsersFetchListener() {
     @Override
-    public void usersFetch(UsersFetchData data) {
-        var user = data.users.first();
+    public void usersFetch(UsersFetchValue value) {
+        var user = value.users.first();
         System.out.println("Username: " + user.getUsername());
         System.out.println("Avatar URL: " + user.getAvatarURL());
     }
@@ -162,8 +162,8 @@ var request = UsersFetchRequest.builder()
 
 gj.sendRequest(request, key, new UsersFetchListener() {
     @Override
-    public void usersFetch(UsersFetchData data) {
-        gj.downloadImageUrlAsTexture(data.users.get(0).avatarURL, texture -> {
+    public void usersFetch(UsersFetchValue ) {
+        gj.downloadImageUrlAsTexture(value.users.get(0).avatarURL, texture -> {
             //Use texture in your Scene2D stage
             //or incorporate it in your game in some way.
         });
@@ -191,19 +191,19 @@ String key = "78ac632c55945de5cb5f30b735246a8c";
 
 var pair = gj.autoRetrieveUsernameAndToken();
 
-var request = GameJoltScores.ScoresAddRequest.builder()
+var request = GameJoltTrophies.TrophiesAddAchievedRequest.builder()
         .gameID(gameID)
-        .score("2,000 points")
-        .sort(2000L)
+        .trophyID("222003")
         .username(pair.username)
-        .token(pair.token);
+        .userToken(pair.token)
+        .build();
 
-var listener = new GameJoltScores.ScoresAddListener() {
+gj.sendRequest(request, key, new GameJoltTrophies.TrophiesAddAchievedListener() {
     @Override
-    public void scoresAdd(ScoresAddData data) {
-        if (data.success) System.out.println("You saved a score without asking the user to log in!");
+    public void trophiesAddAchieved(TrophiesAddAchievedValue value) {
+        if (value.success == true) System.out.println("The user achieved a trophy!");
     }
-};
+});
 ```
 
 ### HTML
