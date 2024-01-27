@@ -187,7 +187,7 @@ gj.sendRequest(request, key, new GameJoltTrophies.TrophiesAddAchievedListener() 
 
 ### Automatic Login on HTML5
 
-Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code). This will work from the Game Jolt app as well as the website.
+Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code). You can also just pass these values through the constructor of your ApplicationListener class. This will work from the Game Jolt app as well as the website.
 
 ```java
 public ApplicationListener createApplicationListener() {
