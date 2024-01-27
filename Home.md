@@ -85,8 +85,9 @@ Requests are created using a builder pattern. This is a lot better than having s
 var request = GameJoltScores.ScoresAddRequest.builder()
         .gameID(gameID)
         .score("2,000 points")
+        .sort(2000L)
         .guest("Some Player's Name")
-        .sort(2000L);
+        .build();
 ```
 
 Every request requires a gameID. This is a unique identifier for your specific game. Score and sort can be a little confusing. Score is a String that represents the public facing score that other players will see. So feel free to jazz it up with commas, dollar signs, phrases, or whatever is relevant to your game. Sort is a number that represents your score numerically and will be used for sorting. This is provided as a long because int has a very limited range and you cannot supply a floating point value.
