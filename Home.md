@@ -148,7 +148,7 @@ Sending a single request is perfectly fine for most use of the API. If you get i
 gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, etc);
 ```
 
-`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for every type of request that you have added. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
+`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for each type of request that you have added. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
 
 ## Utility methods
 
