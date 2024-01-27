@@ -85,6 +85,7 @@ Requests are created using a builder pattern. This is a lot better than having s
 var request = GameJoltScores.ScoresAddRequest.builder()
         .gameID(gameID)
         .score("2,000 points")
+        .guest("Some Player's Name")
         .sort(2000L);
 ```
 
