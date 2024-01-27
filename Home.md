@@ -150,30 +150,7 @@ gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, et
 
 `requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for each type of request that you have added. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
 
-## Utility methods
-
-### Getting the user's avatar image
-
-Each logged in user in Game Jolt can upload an avatar image. You can actually use this image in your game. This is great for showing who your top scorers are.
-
-```java
-var request = UsersFetchRequest.builder()
-    .gameID(gameID)
-    .username("Raeleus")
-    .build();
-
-gj.sendRequest(request, key, new UsersFetchListener() {
-    @Override
-    public void usersFetch(UsersFetchValue ) {
-        gj.downloadImageUrlAsTexture(value.users.get(0).avatarURL, texture -> {
-            //Use texture in your Scene2D stage
-            //or incorporate it in your game in some way.
-        });
-    }
-});
-```
-
-## Automatic login
+## User Accounts
 
 To take advantage of user specific data stores, sessions, trophies, and friends, you need to have the user's username and token. The user's token is not their password. Never ask your players to provide their password. The token is a special phrase used solely for the Game Jolt API.
 
@@ -183,7 +160,7 @@ To take advantage of user specific data stores, sessions, trophies, and friends,
 
 A token is preferred because the player can easily change it if it gets leaked. It also won't allow a hacker to access their account or do anything nefarious. Prompting the user to login is rather clumsy though. You can provide it as an option, but don't expect anyone to know where to find their token or what it even means. Instead, you should take advantage of automatic login.
 
-### Desktop
+### Automatic Login on Desktop
 
 If the user is accessing your game through the official Game Jolt desktop app, a text file called `.gj-credentials` is added to the root of your executable or JAR file. You can access those values using the provided utility method and then submit those through a request. This example will award an achievement to the user without any prompts.
 
@@ -208,7 +185,7 @@ gj.sendRequest(request, key, new GameJoltTrophies.TrophiesAddAchievedListener() 
 });
 ```
 
-### HTML
+### Automatic Login on HTML5
 
 Similarly, HTML5 games are passed through the URL parameters. You may only access the Window object through the HTML backend, so make sure to read the article on [Interfacing with platform specific code](https://libgdx.com/wiki/app/interfacing-with-platform-specific-code). This will work from the Game Jolt app as well as the website.
 
@@ -218,6 +195,27 @@ public ApplicationListener createApplicationListener() {
     String token = Window.Location.getParameter("gjapi_token");		
     return new Core(user, token);
 }
+```
+
+### Getting the user's avatar image
+
+Each logged in user in Game Jolt can upload an avatar image. You can actually use this image in your game. This is great for showing who your top scorers are.
+
+```java
+var request = UsersFetchRequest.builder()
+    .gameID(gameID)
+    .username("Raeleus")
+    .build();
+
+gj.sendRequest(request, key, new UsersFetchListener() {
+    @Override
+    public void usersFetch(UsersFetchValue ) {
+        gj.downloadImageUrlAsTexture(value.users.get(0).avatarURL, texture -> {
+            //Use texture in your Scene2D stage
+            //or incorporate it in your game in some way.
+        });
+    }
+});
 ```
 
 ## Important Notes
