@@ -226,6 +226,7 @@ These are some important notes about how the Game Jolt API works and how it devi
 * Although the spec indicates "integer" for scores and similar values, this library uses Long to ensure that large score numbers do not overflow. Integer is rather limited when your game is scored by something like currency. Jeff Bezos would not be able to enjoy your game otherwise at a net worth of 178.2 billion.
 * There are no primitive values in requests, often substituted for their object wrapper counterparts like Long instead of long. This is because a great deal of these values are optional and the lib needs to distinguish if it's null before adding the parameter to the HTTP Request.
 * You may have trouble accessing the Avatar image on HTML5 if your game is not hosted on the Game Jolt site or if you're testing locally. This is due to cross-domain issues with WebGL textures.
+* If you send a batch request and enable "breakOnError", you will only see the generic message "An inner request failed. Breaking on error." when a single request fails.
 
 ## Full Example
 
