@@ -148,7 +148,7 @@ Sending a single request is perfectly fine for most use of the API. If you get i
 gj.sendBatchRequest(requests, gameID, key, true, false, listener1, listener2, etc);
 ```
 
-`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for each type of request that you have added. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
+`requests` is an Array of separate requests. You can add multiple listeners, but you should really only have one listener for each type of request that you have added. There are parameters for `parallel` and `breakOnError`. `parallel` instructs the server to process your requests simultaneously. This is great if you want a fast response, but it doesn't work well if each request you're making is expecting the last one to have been completed. `breakOnError` stops all subsequent requests if any single one fails. These two options cannot be used in tandem. Learn more about batch requests [here](https://gamejolt.com/game-api/doc/batch).
 
 ## User Accounts
 
