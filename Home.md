@@ -180,7 +180,7 @@ var request = GameJoltTrophies.TrophiesAddAchievedRequest.builder()
 gj.sendRequest(request, key, new GameJoltTrophies.TrophiesAddAchievedListener() {
     @Override
     public void trophiesAddAchieved(TrophiesAddAchievedValue value) {
-        if (value.success == true) System.out.println("The user achieved a trophy!");
+        if (value.success) System.out.println("The user achieved a trophy!");
     }
 });
 ```
