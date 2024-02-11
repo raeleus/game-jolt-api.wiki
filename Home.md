@@ -209,8 +209,8 @@ var request = UsersFetchRequest.builder()
 
 gj.sendRequest(request, key, new UsersFetchListener() {
     @Override
-    public void usersFetch(UsersFetchValue ) {
-        gj.downloadImageUrlAsTexture(value.users.get(0).avatarURL, texture -> {
+    public void usersFetch(UsersFetchValue value) {
+        gj.downloadImageUrlAsTextureRegion(value.users.get(0).avatarURL, texture -> {
             //Use texture in your Scene2D stage
             //or incorporate it in your game in some way.
         });
