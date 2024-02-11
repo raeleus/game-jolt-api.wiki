@@ -172,7 +172,7 @@ var pair = gj.autoRetrieveUsernameAndToken();
 
 var request = GameJoltTrophies.TrophiesAddAchievedRequest.builder()
         .gameID(gameID)
-        .trophyID("222003")
+        .trophyID(222003)
         .username(pair.username)
         .userToken(pair.token)
         .build();
